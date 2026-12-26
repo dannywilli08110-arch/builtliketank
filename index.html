@@ -19,9 +19,9 @@
   .brand h1{font-size:clamp(26px,4vw,44px);letter-spacing:.5px;line-height:1.15}
   .brand h1 span{color:var(--red);font-weight:800}
   .brand p{font-size:clamp(14px,2vw,18px);margin-top:8px;color:#d8d8d8;max-width:560px}
-  .photo-box{position:relative;width:clamp(120px,18vw,190px);aspect-ratio:1;border-radius:18px;overflow:hidden;border:3px solid var(--red);background:#2a2a2a;cursor:pointer;flex:0 0 auto}
+  .photo-box{position:relative;width:clamp(120px,16vw,190px);height:clamp(120px,16vw,190px);border-radius:18px;overflow:hidden;border:3px solid var(--red);background:#2a2a2a;cursor:pointer;flex:0 0 auto}
   .photo-box img{width:100%;height:100%;object-fit:cover;display:block}
-  .photo-box .ph-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);font-size:13px;text-align:center;padding:14px;color:#fff;transition:.2s}
+  .photo-box .ph-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;padding:14px;color:#fff;background:rgba(0,0,0,.62);transition:.2s;z-index:2;pointer-events:none}
   .photo-box:hover .ph-label{background:rgba(0,0,0,.45)}
   .photo-box.has-photo .ph-label{opacity:0}
   .photo-box.has-photo:hover .ph-label{opacity:1}
@@ -35,11 +35,12 @@
   .results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:6px 0 38px}
   @media(max-width:860px){.results{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.results{grid-template-columns:1fr}}
-  .slot{background:var(--panel);border:2px dashed #555;border-radius:16px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;cursor:pointer;transition:.2s;min-height:230px}
+  /* фиксированная жёсткая высота окна; картинка обрезается внутри, не вылезает */
+  .slot{position:relative;background:var(--panel);border:2px dashed #555;border-radius:16px;height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;cursor:pointer;transition:.2s;overflow:hidden}
   .slot:hover{border-color:var(--red);background:#232323}
-  .slot img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:none;position:absolute;inset:0}
-  .slot .ic{font-size:34px;margin-bottom:10px}
-  .slot .tx{font-size:14px;color:#c9c9c9;line-height:1.4}
+  .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .slot .ic{font-size:34px;margin-bottom:10px;z-index:1}
+  .slot .tx{font-size:14px;color:#c9c9c9;line-height:1.4;z-index:1}
   .slot.filled{border-style:solid;border-color:var(--red)}
   .slot.filled img{display:block}
   .slot.filled .ic,.slot.filled .tx{display:none}
@@ -63,6 +64,7 @@
     <label class="photo-box" id="photoBox" title="Нажмите, чтобы загрузить фото">
       <input type="file" id="photoInput" accept="image/*">
       <span class="ph-label">Ваше фото<br>нажмите сюда</span>
+      <img alt="фото тренера">
     </label>
   </header>
 
@@ -81,17 +83,17 @@
       <label class="slot" title="Загрузить фото результата">
         <input type="file" class="slotInput" accept="image/*">
         <span class="ic">📸</span><span class="tx">Результат 1<br>нажмите, чтобы загрузить</span>
-        <img alt="">
+        <img alt="результат 1">
       </label>
       <label class="slot" title="Загрузить фото результата">
         <input type="file" class="slotInput" accept="image/*">
         <span class="ic">📸</span><span class="tx">Результат 2<br>нажмите, чтобы загрузить</span>
-        <img alt="">
+        <img alt="результат 2">
       </label>
       <label class="slot" title="Загрузить фото результата">
         <input type="file" class="slotInput" accept="image/*">
         <span class="ic">📸</span><span class="tx">Результат 3<br>нажмите, чтобы загрузить</span>
-        <img alt="">
+        <img alt="результат 3">
       </label>
     </div>
   </section>
@@ -120,9 +122,8 @@
       img.src = url;
       box.classList.add("filled");
     });
-    // клик по самому окну открывает выбор файла
     box.addEventListener("click", (e) => {
-      if(e.target !== input) input.click();
+      if(e.target !== input && e.target !== img) input.click();
     });
   }
   wireLoad("#photoBox", "#photoInput", "#photoBox img");
