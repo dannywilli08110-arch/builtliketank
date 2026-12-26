@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренер Антон — фитнес и диетология</title>
+<style>
+  :root{
+    --red:#ff2b2b;
+    --red-dark:#d61f1f;
+    --bg:#101010;
+    --panel:#1c1c1c;
+    --text:#f2f2f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 0 26px}
+  .brand h1{font-size:clamp(26px,4vw,44px);letter-spacing:.5px;line-height:1.15}
+  .brand h1 span{color:var(--red);font-weight:800}
+  .brand p{font-size:clamp(14px,2vw,18px);margin-top:8px;color:#d8d8d8;max-width:560px}
+  .photo-box{position:relative;width:clamp(120px,18vw,190px);aspect-ratio:1;border-radius:18px;overflow:hidden;border:3px solid var(--red);background:#2a2a2a;cursor:pointer;flex:0 0 auto}
+  .photo-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-box .ph-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);font-size:13px;text-align:center;padding:14px;color:#fff;transition:.2s}
+  .photo-box:hover .ph-label{background:rgba(0,0,0,.45)}
+  .photo-box.has-photo .ph-label{opacity:0}
+  .photo-box.has-photo:hover .ph-label{opacity:1}
+  input[type=file]{display:none}
+  section h2{font-size:clamp(20px,3vw,30px);margin:10px 0 18px;display:flex;align-items:center;gap:10px}
+  section h2::before{content:"";width:10px;height:10px;background:var(--red);border-radius:2px;display:inline-block}
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:8px 0 34px}
+  .svc{background:var(--panel);border:1px solid #333;border-left:4px solid var(--red);border-radius:14px;padding:18px 18px 20px}
+  .svc b{display:block;font-size:17px;margin-bottom:7px}
+  .svc span{color:#cfcfcf;font-size:14.5px;line-height:1.45}
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:6px 0 38px}
+  @media(max-width:860px){.results{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.results{grid-template-columns:1fr}}
+  .slot{background:var(--panel);border:2px dashed #555;border-radius:16px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;cursor:pointer;transition:.2s;min-height:230px}
+  .slot:hover{border-color:var(--red);background:#232323}
+  .slot img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:none;position:absolute;inset:0}
+  .slot .ic{font-size:34px;margin-bottom:10px}
+  .slot .tx{font-size:14px;color:#c9c9c9;line-height:1.4}
+  .slot.filled{border-style:solid;border-color:var(--red)}
+  .slot.filled img{display:block}
+  .slot.filled .ic,.slot.filled .tx{display:none}
+  footer{text-align:center;border-top:1px solid #333;padding-top:30px;margin-top:10px}
+  footer .cta{font-size:clamp(18px,3vw,26px);font-weight:700;margin-bottom:16px}
+  footer .cta em{font-style:normal;color:var(--red)}
+  .social{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .social a{display:inline-flex;align-items:center;gap:8px;background:var(--panel);color:var(--text);text-decoration:none;padding:11px 18px;border-radius:30px;font-size:15px;border:1px solid #3a3a3a;transition:.2s}
+  .social a:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+  .social a .dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
+  .hint{font-size:12.5px;color:#8a8a8a;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Тренер <span>Антон</span></h1>
+      <p>Ведение по тренировкам в сфере фитнеса · составление диет · результат под контролем</p>
+    </div>
+    <label class="photo-box" id="photoBox" title="Нажмите, чтобы загрузить фото">
+      <input type="file" id="photoInput" accept="image/*">
+      <span class="ph-label">Ваше фото<br>нажмите сюда</span>
+    </label>
+  </header>
+
+  <section>
+    <h2>Услуги</h2>
+    <div class="services">
+      <div class="svc"><b>Ведение по тренировкам</b><span>Индивидуальный план под вашу цель, график и уровень — от новичка до продвинутого.</span></div>
+      <div class="svc"><b>Составление диет</b><span>Рацион под ваш режим, вкус и бюджет — без голодовок и «волшебных» схем.</span></div>
+      <div class="svc"><b>Контроль прогресса</b><span>Замеры, корректировки нагрузки и питания каждую неделю — вы не остаётесь один.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Результаты подопечных</h2>
+    <div class="results" id="resultsRow">
+      <label class="slot" title="Загрузить фото результата">
+        <input type="file" class="slotInput" accept="image/*">
+        <span class="ic">📸</span><span class="tx">Результат 1<br>нажмите, чтобы загрузить</span>
+        <img alt="">
+      </label>
+      <label class="slot" title="Загрузить фото результата">
+        <input type="file" class="slotInput" accept="image/*">
+        <span class="ic">📸</span><span class="tx">Результат 2<br>нажмите, чтобы загрузить</span>
+        <img alt="">
+      </label>
+      <label class="slot" title="Загрузить фото результата">
+        <input type="file" class="slotInput" accept="image/*">
+        <span class="ic">📸</span><span class="tx">Результат 3<br>нажмите, чтобы загрузить</span>
+        <img alt="">
+      </label>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cta">Хотите изменить себя — <em>пишите!</em></div>
+    <div class="social">
+      <a href="https://www.twitch.tv/gospodin_ay" target="_blank" rel="noopener"><span class="dot"></span>Twitch</a>
+      <a href="https://t.me/dvacher36" target="_blank" rel="noopener"><span class="dot"></span>Telegram</a>
+      <a href="mailto:dannywilli08110@gmail.com"><span class="dot"></span>dannywilli08110@gmail.com</a>
+    </div>
+    <div class="hint">Фото и результаты загружаются только в вашем браузере — на сервер ничего не отправляется.</div>
+  </footer>
+</div>
+
+<script>
+  function wireLoad(boxSel, inputSel, imgSel){
+    const box = document.querySelector(boxSel);
+    const input = document.querySelector(inputSel);
+    const img = document.querySelector(imgSel);
+    if(!input) return;
+    input.addEventListener("change", () => {
+      const f = input.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      img.src = url;
+      box.classList.add("filled");
+    });
+    // клик по самому окну открывает выбор файла
+    box.addEventListener("click", (e) => {
+      if(e.target !== input) input.click();
+    });
+  }
+  wireLoad("#photoBox", "#photoInput", "#photoBox img");
+  document.querySelectorAll(".slot").forEach((slot, i) => {
+    wireLoad(".slot:nth-child(" + (i+1) + ")", ".slot:nth-child(" + (i+1) + ") input", ".slot:nth-child(" + (i+1) + ") img");
+  });
+</script>
+</body>
+</html>
